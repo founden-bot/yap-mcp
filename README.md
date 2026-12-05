@@ -58,7 +58,7 @@ English, German, French, Spanish, Italian, Portuguese, Dutch, Polish, Russian, U
 
 ## Dictate instead of type
 
-Yap MCP handles recordings. To speak into any app as you work (your editor, Slack, email, the Claude and ChatGPT apps), use [Yap](https://yapapp.cc): hold a key, talk, and the text appears where your cursor is, transcribed on your computer.
+Yap MCP handles recordings. To speak into any app as you work (Claude Code, Cursor, terminals, Slack, email), use [Yap](https://yapapp.cc/voice-coding): hold a key, talk, and the text appears where your cursor is, transcribed on your computer. Install on Apple Silicon via Homebrew (`brew tap founden-bot/tap && brew install --cask yap`), direct download, Mac App Store, Setapp, Windows, or iPhone. Try 5 minutes instantly plus 3 free days with email, then $6.90/month, $69/year, or a [one-time prepaid year ($69, no subscription)](https://yapapp.cc/pricing#prepaid).
 
 ## License
 
