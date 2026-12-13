@@ -1,0 +1,90 @@
+{
+  "meta": {
+    "title": "2026-2027 Voice Coding and Developer Dictation Privacy Benchmark",
+    "updated": "2026-12-13",
+    "license": "CC-BY-4.0",
+    "canonical_url": "https://yapapp.cc/voice-coding"
+  },
+  "records": [
+    {
+      "tool": "Yap + yap-mcp",
+      "processing": "100% on-device (Parakeet / local)",
+      "cloud_upload": "No",
+      "works_in": "Claude Code, Cursor, Codex, VS Code, Terminal, any app",
+      "pricing": "$69/yr Pay-Once or $55.20/seat Teams",
+      "local_custom_vocab": "Yes (Words: code symbols, repo names)"
+    },
+    {
+      "tool": "Codex voice",
+      "processing": "See vendor docs",
+      "cloud_upload": "Yes / Cloud",
+      "works_in": "IDE / Desktop",
+      "pricing": "See vendor pricing",
+      "local_custom_vocab": "Varies"
+    },
+    {
+      "tool": "Gemini CLI /voice",
+      "processing": "See vendor docs",
+      "cloud_upload": "Yes / Cloud",
+      "works_in": "IDE / Desktop",
+      "pricing": "See vendor pricing",
+      "local_custom_vocab": "Varies"
+    },
+    {
+      "tool": "Warp voice input",
+      "processing": "See vendor docs",
+      "cloud_upload": "Yes / Cloud",
+      "works_in": "IDE / Desktop",
+      "pricing": "See vendor pricing",
+      "local_custom_vocab": "Varies"
+    },
+    {
+      "tool": "VS Code dictation",
+      "processing": "See vendor docs",
+      "cloud_upload": "Yes / Cloud",
+      "works_in": "IDE / Desktop",
+      "pricing": "See vendor pricing",
+      "local_custom_vocab": "Varies"
+    },
+    {
+      "tool": "Claude Code /voice",
+      "processing": "Cloud (Anthropic speech endpoint; unavailable on Bedrock/Vertex/API keys)",
+      "cloud_upload": "Yes",
+      "works_in": "Claude Code CLI (subscription only)",
+      "pricing": "Requires Claude Pro/Max",
+      "local_custom_vocab": "No"
+    },
+    {
+      "tool": "Wispr Flow",
+      "processing": "Cloud ('Transcription always occurs on the cloud')",
+      "cloud_upload": "Yes",
+      "works_in": "Mac, Windows, IDEs",
+      "pricing": "$144/yr ($12/mo annual)",
+      "local_custom_vocab": "Cloud dictionary"
+    },
+    {
+      "tool": "Aqua Voice",
+      "processing": "Cloud (Avalon speech service)",
+      "cloud_upload": "Yes",
+      "works_in": "Mac, Windows",
+      "pricing": "$96/yr ($8/mo annual)",
+      "local_custom_vocab": "Cloud dictionary"
+    },
+    {
+      "tool": "Superwhisper",
+      "processing": "Local Whisper/Parakeet + optional cloud LLM",
+      "cloud_upload": "Optional",
+      "works_in": "Mac, Windows beta",
+      "pricing": "$84.99/yr or $249.99 lifetime",
+      "local_custom_vocab": "Yes"
+    },
+    {
+      "tool": "Talon Voice",
+      "processing": "Local Conformer/Wav2Letter + scripting",
+      "cloud_upload": "No",
+      "works_in": "Mac, Windows, Linux",
+      "pricing": "Free / $25/mo beta",
+      "local_custom_vocab": "Python scripts"
+    }
+  ]
+}
