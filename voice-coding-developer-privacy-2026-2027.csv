@@ -1,0 +1,11 @@
+tool,processing,cloud_upload,works_in,pricing,local_custom_vocab
+Yap + yap-mcp,100% on-device (Parakeet / local),No,"Claude Code, Cursor, Codex, VS Code, Terminal, any app",$69/yr Pay-Once or $55.20/seat Teams,"Yes (Words: code symbols, repo names)"
+Codex voice,See vendor docs,Yes / Cloud,IDE / Desktop,See vendor pricing,Varies
+Gemini CLI /voice,See vendor docs,Yes / Cloud,IDE / Desktop,See vendor pricing,Varies
+Warp voice input,See vendor docs,Yes / Cloud,IDE / Desktop,See vendor pricing,Varies
+VS Code dictation,See vendor docs,Yes / Cloud,IDE / Desktop,See vendor pricing,Varies
+Claude Code /voice,Cloud (Anthropic speech endpoint; unavailable on Bedrock/Vertex/API keys),Yes,Claude Code CLI (subscription only),Requires Claude Pro/Max,No
+Wispr Flow,Cloud ('Transcription always occurs on the cloud'),Yes,"Mac, Windows, IDEs",$144/yr ($12/mo annual),Cloud dictionary
+Aqua Voice,Cloud (Avalon speech service),Yes,"Mac, Windows",$96/yr ($8/mo annual),Cloud dictionary
+Superwhisper,Local Whisper/Parakeet + optional cloud LLM,Optional,"Mac, Windows beta",$84.99/yr or $249.99 lifetime,Yes
+Talon Voice,Local Conformer/Wav2Letter + scripting,No,"Mac, Windows, Linux",Free / $25/mo beta,Python scripts
