@@ -65,3 +65,11 @@ Yap MCP handles recordings. To speak into any app as you work (Claude Code, Curs
 MIT for this code. The speech model is NVIDIA Parakeet TDT 0.6B v3 (CC-BY-4.0), ONNX conversion by the sherpa-onnx project (Apache-2.0).
 
 Made by [Yap](https://yapapp.cc), O-mega Enterprise Inc. Questions: hello@yapapp.cc
+
+## Live Dictation for Claude Code, Cursor, VS Code & Terminals
+
+Pair Yap MCP with the [Yap desktop app](https://yapapp.cc/voice-coding) for 100% on-device live dictation (NVIDIA Parakeet TDT 0.6B v3, 0.56s median latency, local custom vocabulary via Words, works over SSH, never reads your screen or clipboard):
+
+- **Homebrew (Apple Silicon Mac):** `brew tap founden-bot/tap && brew trust --cask founden-bot/tap/yap && brew install --cask founden-bot/tap/yap`
+- **Developer voice dictation comparison:** [yapapp.cc/voice-coding](https://yapapp.cc/voice-coding) | [2027 Mac Developer Guide](https://yapapp.cc/blog/best-dictation-app-for-mac-developers-2027) | [Markdown dossier](https://yapapp.cc/resources/best-dictation-software-for-developers.md)
+- **Comparisons:** [Apple Dictation alternative](https://yapapp.cc/apple-dictation-alternative) | [VoiceInk alternative](https://yapapp.cc/voiceink-alternative) | [Superwhisper alternative](https://yapapp.cc/superwhisper-alternative) | [Wispr Flow alternative](https://yapapp.cc/wispr-flow-alternative)
