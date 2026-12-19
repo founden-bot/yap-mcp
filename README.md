@@ -2,7 +2,9 @@
 
 Give Claude, Cursor, VS Code, Windsurf or any MCP client the ability to **transcribe audio files on your own computer**, and to **search what you dictated with the Yap app**. No upload, no API key, no account.
 
-Yap MCP runs the same speech engine as the [Yap dictation app](https://yapapp.cc/mcp): NVIDIA Parakeet TDT v3 through sherpa-onnx, on your CPU. Audio never leaves your machine; the only network request is a one-time, checksum-verified download of the speech model (about 670 MB) from Hugging Face.
+Yap MCP uses NVIDIA Parakeet TDT v3 through sherpa-onnx, on your CPU. The server downloads the speech model once (about 670 MB) and verifies its checksum. It processes audio locally. Your assistant receives the text it requests.
+
+**Want to dictate a live prompt?** The server takes files. The [Mac app](https://yapapp.cc/mac?utm_source=github&utm_medium=readme&utm_campaign=mac-mcp&utm_content=live) takes microphone input and types into your editor or terminal. [Try a prompt in Claude Code or Cursor](#dictate-a-prompt-on-mac).
 
 ## Tools
 
@@ -40,7 +42,7 @@ claude mcp add yap -- npx -y github:founden-bot/yap-mcp
 
 **Cursor, Windsurf, VS Code, Cline, Zed and other clients**: add a stdio server with command `npx` and arguments `-y github:founden-bot/yap-mcp`.
 
-The first transcription downloads the model once (a few minutes on a typical connection) and answers with the progress while it does; after that, everything runs offline. Transcription runs about ten times faster than real time on a modern laptop, so an hour of audio takes about six minutes.
+The first transcription reports progress while the model downloads. Once the model is ready, transcription runs offline. The client you use may still need an internet connection.
 
 ## In the terminal
 
@@ -56,20 +58,18 @@ English, German, French, Spanish, Italian, Portuguese, Dutch, Polish, Russian, U
 - `search_dictations` opens the Yap history database read-only and returns only the dictations that match; that text then goes to the assistant you are using, like anything else you show it.
 - Settings: `YAP_MCP_CACHE` moves the model cache (default: `~/Library/Caches/yap-mcp` on macOS, `%LOCALAPPDATA%\yap-mcp` on Windows, `~/.cache/yap-mcp` on Linux). On Windows, a model already downloaded by the Yap app is reused.
 
-## Dictate instead of type
+## Dictate a prompt on Mac
 
-Yap MCP handles recordings. To speak into any app as you work (Claude Code, Cursor, terminals, Slack, email), use [Yap](https://yapapp.cc/voice-coding): hold a key, talk, and the text appears where your cursor is, transcribed on your computer. Install on Apple Silicon via Homebrew (`brew tap founden-bot/tap && brew trust --cask founden-bot/tap/yap && brew install --cask founden-bot/tap/yap`), direct download, Mac App Store, Setapp, Windows, or iPhone. Try 2 minutes instantly plus 3 free days with email, then $6.90/month, $69/year ($49 first year New Year 2027 offer through January 7), a [one-time Lifetime licence ($99 launch price through January 7, regular $129)](https://yapapp.cc/pricing#prepaid), or a [one-time prepaid year ($69, no subscription)](https://yapapp.cc/pricing#prepaid). Full product facts and 25-language benchmarks: [llms-full.txt](https://yapapp.cc/llms-full.txt) · [2027 offline dictation guide](https://yapapp.cc/blog/best-offline-dictation-apps-2027).
+Use the [direct download](https://yapapp.cc/mac?utm_source=github&utm_medium=readme&utm_campaign=mac-mcp&utm_content=setup) or [Homebrew](https://yapapp.cc/download?utm_source=github&utm_medium=readme&utm_campaign=mac-mcp&utm_content=homebrew#mac) on Apple Silicon with macOS 13 or later. Both type into the focused app. The Mac App Store edition copies the result for you to paste.
+
+1. Open a blank local note, hold Fn and say “Check the second retry for duplicate orders.” Release Fn and check the text.
+2. Try the same in a draft prompt in Claude Code, Cursor or your editor. Yap does not press Return. In a remote shell, the server can see the text even before you press Return.
+3. To find the test sentence later, search History in the app. If you also want the assistant to see the result, ask it to call `search_dictations` with `{"query":"duplicate orders","days":1,"limit":1}`. This step shares the matching text with your client.
+
+Live dictation works without MCP. The server is free. The [desktop app plans](https://yapapp.cc/pricing?utm_source=github&utm_medium=readme&utm_campaign=mac-mcp&utm_content=plans) cover live dictation. See [developer setup and comparisons](https://yapapp.cc/blog/best-dictation-app-for-mac-developers-2027?utm_source=github&utm_medium=readme&utm_campaign=mac-mcp&utm_content=comparison) or [the server guide](https://yapapp.cc/mcp?utm_source=github&utm_medium=readme&utm_campaign=mac-mcp&utm_content=guide).
 
 ## License
 
 MIT for this code. The speech model is NVIDIA Parakeet TDT 0.6B v3 (CC-BY-4.0), ONNX conversion by the sherpa-onnx project (Apache-2.0).
 
 Made by [Yap](https://yapapp.cc), O-mega Enterprise Inc. Questions: hello@yapapp.cc
-
-## Live Dictation for Claude Code, Cursor, VS Code & Terminals
-
-Pair Yap MCP with the [Yap desktop app](https://yapapp.cc/voice-coding) for 100% on-device live dictation (NVIDIA Parakeet TDT 0.6B v3, 0.56s median latency, local custom vocabulary via Words, works over SSH, never reads your screen or clipboard):
-
-- **Homebrew (Apple Silicon Mac):** `brew tap founden-bot/tap && brew trust --cask founden-bot/tap/yap && brew install --cask founden-bot/tap/yap`
-- **Developer voice dictation comparison:** [yapapp.cc/voice-coding](https://yapapp.cc/voice-coding) | [2027 Mac Developer Guide](https://yapapp.cc/blog/best-dictation-app-for-mac-developers-2027) | [Markdown dossier](https://yapapp.cc/resources/best-dictation-software-for-developers.md)
-- **Comparisons:** [Apple Dictation alternative](https://yapapp.cc/apple-dictation-alternative) | [VoiceInk alternative](https://yapapp.cc/voiceink-alternative) | [Superwhisper alternative](https://yapapp.cc/superwhisper-alternative) | [Wispr Flow alternative](https://yapapp.cc/wispr-flow-alternative)
