@@ -1,5 +1,7 @@
 # Yap MCP: private, on-device speech to text for AI assistants
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-founden-bot-yap-mcp-0f2d911a/badge.svg)](https://www.tensorblock.co/mcp/servers/github-founden-bot-yap-mcp-0f2d911a)
+
 Give Claude, Cursor, VS Code, Windsurf or any MCP client the ability to **transcribe audio files on your own computer**, and to **search what you dictated with the Yap app**. No upload, no API key, no account.
 
 Yap MCP uses NVIDIA Parakeet TDT v3 through sherpa-onnx, on your CPU. The server downloads the speech model once (about 670 MB) and verifies its checksum. It processes audio locally. Your assistant receives the text it requests.
