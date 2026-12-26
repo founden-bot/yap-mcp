@@ -68,6 +68,14 @@ Use the [direct download](https://yapapp.cc/mac?utm_source=github&utm_medium=rea
 
 Live dictation works without MCP. The server is free. The [desktop app plans](https://yapapp.cc/pricing?utm_source=github&utm_medium=readme&utm_campaign=mac-mcp&utm_content=plans) cover live dictation. See [developer setup and comparisons](https://yapapp.cc/blog/best-dictation-app-for-mac-developers-2027?utm_source=github&utm_medium=readme&utm_campaign=mac-mcp&utm_content=comparison) or [the server guide](https://yapapp.cc/mcp?utm_source=github&utm_medium=readme&utm_campaign=mac-mcp&utm_content=guide).
 
+## Voice-to-Prompt Workflows, Benchmarks & Team Lifetime Bundles
+
+- **Open-source Voice Coding Kit (Claude Code, Cursor, Obsidian, Raycast scripts & Words packs):** https://github.com/founden-bot/offline-voice-coding-kit
+- **16 silent voice-to-prompt blueprints (CC BY 4.0):** [yapapp.cc/workflows](https://yapapp.cc/workflows?utm_source=github&utm_medium=readme&utm_campaign=mac-mcp&utm_content=workflows)
+- **Measured Apple Silicon latency & 25-language FLEURS benchmark:** 0.56s median latency on Apple M5 Pro (1.44s on M2 Pro); 10.1% median WER at 20x real-time across 25 languages ([CERN Zenodo DOI 10.5281/zenodo.25139494](https://yapapp.cc/data/on-device-asr-benchmark)).
+- **One-time pricing & Engineering Team Lifetime Bundles:** Individual Lifetime Pro ($99 launch / $129 regular) at [yapapp.cc/pricing#prepaid](https://yapapp.cc/pricing?utm_source=github&utm_medium=readme&utm_campaign=mac-mcp&utm_content=lifetime#prepaid), or self-serve **Multi-Seat Team Lifetime Bundles** ($267 for 3 seats, $395 for 5 seats, $690 for 10 seats once, instant Stripe VAT/EIN invoice, zero renewals) at [yapapp.cc/teams/lifetime](https://yapapp.cc/teams/lifetime?utm_source=github&utm_medium=readme&utm_campaign=mac-mcp&utm_content=teams).
+- **InfoSec & IT procurement one-pager (zero cloud audio, firewall allowlist, 3-year TCO calculator):** [yapapp.cc/procurement/engineering](https://yapapp.cc/procurement/engineering?utm_source=github&utm_medium=readme&utm_campaign=mac-mcp&utm_content=procurement)
+
 ## License
 
 MIT for this code. The speech model is NVIDIA Parakeet TDT 0.6B v3 (CC-BY-4.0), ONNX conversion by the sherpa-onnx project (Apache-2.0).
