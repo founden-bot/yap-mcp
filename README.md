@@ -76,6 +76,11 @@ Live dictation works without MCP. The server is free. The [desktop app plans](ht
 - **Developer 3-Year Cost Calculator & Voice-Coding Playbook:** [3-Year Savings Calculator](https://yapapp.cc/calculator?profile=developers&utm_source=github&utm_medium=readme&utm_campaign=mac-mcp&utm_content=calculator) · [Claude Code & Cursor Local Playbook](https://yapapp.cc/playbooks/claude-code-cursor-local-voice-coding?utm_source=github&utm_medium=readme&utm_campaign=mac-mcp&utm_content=playbook)
 - **Zero-Login Stripe Checkout:** [Own Yap Pro Lifetime ($99 launch through Jan 7, regular $129 once)](https://yapapp.cc/pricing?utm_source=github&utm_medium=readme&utm_campaign=mac-mcp&utm_content=lifetime#prepaid) or [5-Seat Team Lifetime Pack ($395 once with VAT/EIN invoice)](https://yapapp.cc/teams/lifetime?seats=5&utm_source=github&utm_medium=readme&utm_campaign=mac-mcp&utm_content=teams#order).
 
+## Real Product Walkthrough Demos (Recorded on Apple Silicon Mac)
+
+- **[Watch Demo 1 (57s MP4): Offline Voice Coding, Live Local Browser Transcription & 3-Year Savings Calculator](https://github.com/founden-bot/offline-voice-coding-kit/releases/download/v1.2.0/yap-offline-voice-coding-mac-demo.mp4)**
+- **[Watch Demo 2 (60s MP4): Private Offline Dictation for Writers, Clinicians, HIPAA/GDPR Teams & Zero-Login Stripe Checkout](https://github.com/founden-bot/offline-voice-coding-kit/releases/download/v1.2.0/yap-private-mac-dictation-teams-demo.mp4)**
+
 ## License
 
 MIT for this code. The speech model is NVIDIA Parakeet TDT 0.6B v3 (CC-BY-4.0), ONNX conversion by the sherpa-onnx project (Apache-2.0).
