@@ -32,6 +32,8 @@ Requires Node.js 20 or newer (22.13+ for `search_dictations`). macOS (Apple Sili
 }
 ```
 
+**VS Code, Cursor, and Windsurf (one-click VSIX)**: download [yap-mcp-1.1.0.vsix](https://github.com/founden-bot/yap-mcp/releases/download/v1.1.0/yap-mcp-1.1.0.vsix) and run `Extensions: Install from VSIX...`, or search **Yap** (`cc.yapapp/yap`) in the Official MCP Registry / GitHub MCP Registry (`@mcp`).
+
 **Claude Code**:
 
 ```sh
