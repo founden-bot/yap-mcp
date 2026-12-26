@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "cc.yapapp/yap",
   "title": "Yap",
-  "description": "Private on-device speech to text: transcribe audio files and search your Yap dictations. No upload.",
-  "version": "1.0.0",
+  "description": "Private on-device speech to text: transcribe audio files, search Yap dictations, and sync codebase terms to local Yap Words. No upload.",
+  "version": "1.1.0",
   "websiteUrl": "https://yapapp.cc/mcp",
   "repository": {
     "url": "https://github.com/founden-bot/yap-mcp",
@@ -18,8 +18,8 @@
   "packages": [
     {
       "registryType": "mcpb",
-      "identifier": "https://github.com/founden-bot/yap-mcp/releases/download/v1.0.0/yap.mcpb",
-      "fileSha256": "4d31be493d1fdc5b0be49a40777951bf05a9bd307a4db3e4956758b5de043ad6",
+      "identifier": "https://github.com/founden-bot/yap-mcp/releases/download/v1.1.0/yap.mcpb",
+      "fileSha256": "14f3f352d06a790ad28cc725bbe776400e650e47821a626dbc81df978d3b2c07",
       "transport": {
         "type": "stdio"
       }

@@ -1,7 +1,7 @@
 {
   "name": "yap-mcp",
-  "version": "1.0.0",
-  "description": "Private, on-device speech to text for AI assistants: transcribe audio files and search your Yap dictations from Claude, Cursor, VS Code or any MCP client. No upload, no API key.",
+  "version": "1.1.0",
+  "description": "Private, on-device speech to text for AI assistants: transcribe audio files, search Yap dictations, and sync codebase terms to local Yap Words from Claude, Cursor, VS Code or any MCP client. No upload, no API key.",
   "mcpName": "cc.yapapp/yap",
   "type": "module",
   "bin": {

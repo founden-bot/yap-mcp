@@ -35,12 +35,25 @@ insert.run('b', 'A recording that was discarded.', Date.now() - 1800000, 'discar
 insert.run('c', 'Old note about the budget.', Date.now() - 40 * 86400000, 'copied', 5);
 db.close();
 
-const client = new Client({ name: 'yap-mcp-smoke', version: '1.0.0' });
-await client.connect(new StdioClientTransport({ command: process.execPath, args: [path.join(root, 'src', 'index.js')], env: { ...process.env, YAP_HISTORY_FILE: historyFile }, stderr: 'inherit' }));
+const wordsFile = path.join(work, 'custom-words.json');
+fs.writeFileSync(wordsFile, JSON.stringify({ words: [{ word: 'Parakeet', heard: ['para keet'] }], declined: [{ word: 'Thorsten', heard: 'Touristen' }] }) + '\n');
+
+const client = new Client({ name: 'yap-mcp-smoke', version: '1.1.0' });
+await client.connect(new StdioClientTransport({ command: process.execPath, args: [path.join(root, 'src', 'index.js')], env: { ...process.env, YAP_HISTORY_FILE: historyFile, YAP_WORDS_FILE: wordsFile }, stderr: 'inherit' }));
 const call = async (name, args = {}) => (await client.callTool({ name, arguments: args }, undefined, { timeout: 120000 })).content[0].text;
 
 const { tools } = await client.listTools();
-assert.deepEqual(tools.map(t => t.name).sort(), ['prepare_speech_model', 'search_dictations', 'transcribe_audio']);
+assert.deepEqual(tools.map(t => t.name).sort(), ['add_custom_words', 'list_custom_words', 'prepare_speech_model', 'search_dictations', 'transcribe_audio']);
+
+const listed = await call('list_custom_words');
+assert.match(listed, /Parakeet \(heard as: para keet\)/);
+const added = await call('add_custom_words', { words: [{ word: 'SupabaseClient', heard: ['super base client'] }, { word: 'parakeet', heard: ['pair a keet'] }] });
+assert.match(added, /Added 1: SupabaseClient/);
+assert.match(added, /Updated 1: Parakeet/);
+const savedWords = JSON.parse(fs.readFileSync(wordsFile, 'utf8'));
+assert.deepEqual(savedWords.declined, [{ word: 'Thorsten', heard: 'Touristen' }]);
+assert.equal(savedWords.words.length, 2);
+if (process.platform !== 'win32') assert.equal(fs.statSync(wordsFile).mode & 0o777, 0o600);
 
 const found = await call('search_dictations', { query: 'budget' });
 assert.match(found, /quarterly budget to Dana/); assert.doesNotMatch(found, /Old note|discarded/);

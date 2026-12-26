@@ -9,6 +9,7 @@ import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js'
 import { z } from 'zod';
 import { MODEL, modelStatus, prepareModel, transcribe } from './speech.js';
 import { searchHistory } from './history.js';
+import { addCustomWords, listCustomWords } from './words.js';
 import { polish } from './polish.js';
 
 const { version } = createRequire(import.meta.url)('../package.json');
@@ -16,7 +17,7 @@ const WAIT_MS = 45000; // Answer before an MCP client's request timeout while th
 const mb = bytes => `${Math.round(bytes / 1048576)} MB`;
 
 const server = new McpServer({ name: 'yap', title: 'Yap', version }, {
-  instructions: 'Yap transcribes audio on this computer (nothing is uploaded) and can search the dictation history of the Yap app. The first transcription downloads the speech model once (about 670 MB).',
+  instructions: 'Yap transcribes audio on this computer (nothing is uploaded), searches the local dictation history of the Yap app, and manages local custom Words vocabulary (custom-words.json). The first transcription downloads the speech model once (about 670 MB).',
 });
 
 function waitingText(status) {
@@ -85,6 +86,42 @@ server.registerTool('prepare_speech_model', {
   const model = await modelOrWait();
   if (model.wait) return text(model.wait);
   return text(`The speech model is ready on this computer (${MODEL.model}, ${MODEL.license}), in ${model.dir}. Transcription runs offline from here.`);
+});
+
+server.registerTool('list_custom_words', {
+  title: 'List Yap custom Words',
+  description: 'List the local custom vocabulary terms (Words) saved in the Yap app on this computer (custom-words.json, read-only). Use this to inspect names, codebase symbols, and domain acronyms Yap already knows.',
+  inputSchema: {},
+  annotations: { readOnlyHint: true, openWorldHint: false },
+}, async () => {
+  try {
+    const { words, error } = listCustomWords();
+    if (error) return text(error);
+    if (!words.length) return text('Yap has no custom words saved on this computer yet.');
+    return text(words.map(w => (w.heard.length ? `${w.word} (heard as: ${w.heard.join(', ')})` : w.word)).join('\n'));
+  } catch (error) { return failure(`Could not read Yap custom words: ${error.message}`); }
+});
+
+server.registerTool('add_custom_words', {
+  title: 'Add Yap custom Words',
+  description: 'Add one or more names, codebase identifiers, acronyms, or domain terms to Yap\'s local custom vocabulary (custom-words.json) on this computer so future offline dictations spell them accurately. Atomic 0600 local write; nothing is uploaded.',
+  inputSchema: {
+    words: z.array(z.object({
+      word: z.string().min(1).max(80).describe('Exact spelling Yap should output, e.g. "SupabaseClient" or "Kowalczyk".'),
+      heard: z.array(z.string().min(1).max(80)).optional().describe('Optional misheard spellings Yap should rewrite to this word.'),
+    })).min(1).max(100).describe('Custom words to add or update locally in Yap.'),
+  },
+  annotations: { readOnlyHint: false, idempotentHint: true, openWorldHint: false },
+}, async ({ words }) => {
+  try {
+    const result = addCustomWords(words);
+    if (result.error) return text(result.error);
+    const parts = [];
+    if (result.added.length) parts.push(`Added ${result.added.length}: ${result.added.join(', ')}`);
+    if (result.updated.length) parts.push(`Updated ${result.updated.length}: ${result.updated.join(', ')}`);
+    if (result.skipped.length) parts.push(`Already present or skipped (${result.skipped.length}): ${result.skipped.join(', ')}`);
+    return text(`${parts.join('. ')}. Total custom words in Yap on this computer: ${result.total}.`);
+  } catch (error) { return failure(`Could not update Yap custom words: ${error.message}`); }
 });
 
 await server.connect(new StdioServerTransport());
