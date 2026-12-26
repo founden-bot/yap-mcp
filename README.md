@@ -70,6 +70,10 @@ Use the [direct download](https://yapapp.cc/mac?utm_source=github&utm_medium=rea
 
 Live dictation works without MCP. The server is free. The [desktop app plans](https://yapapp.cc/pricing?utm_source=github&utm_medium=readme&utm_campaign=mac-mcp&utm_content=plans) cover live dictation. See [developer setup and comparisons](https://yapapp.cc/blog/best-dictation-app-for-mac-developers-2027?utm_source=github&utm_medium=readme&utm_campaign=mac-mcp&utm_content=comparison) or [the server guide](https://yapapp.cc/mcp?utm_source=github&utm_medium=readme&utm_campaign=mac-mcp&utm_content=guide).
 
+- **Try local transcription in your browser (zero install):** [yapapp.cc/audio-to-text](https://yapapp.cc/audio-to-text?utm_source=github&utm_medium=readme&utm_campaign=mac-mcp&utm_content=demo)
+- **Developer 3-Year Cost Calculator & Voice-Coding Playbook:** [3-Year Savings Calculator](https://yapapp.cc/calculator?profile=developers&utm_source=github&utm_medium=readme&utm_campaign=mac-mcp&utm_content=calculator) · [Claude Code & Cursor Local Playbook](https://yapapp.cc/playbooks/claude-code-cursor-local-voice-coding?utm_source=github&utm_medium=readme&utm_campaign=mac-mcp&utm_content=playbook)
+- **Zero-Login Stripe Checkout:** [Own Yap Pro Lifetime ($99 launch through Jan 7, regular $129 once)](https://yapapp.cc/pricing?utm_source=github&utm_medium=readme&utm_campaign=mac-mcp&utm_content=lifetime#prepaid) or [5-Seat Team Lifetime Pack ($395 once with VAT/EIN invoice)](https://yapapp.cc/teams/lifetime?seats=5&utm_source=github&utm_medium=readme&utm_campaign=mac-mcp&utm_content=teams#order).
+
 ## License
 
 MIT for this code. The speech model is NVIDIA Parakeet TDT 0.6B v3 (CC-BY-4.0), ONNX conversion by the sherpa-onnx project (Apache-2.0).
