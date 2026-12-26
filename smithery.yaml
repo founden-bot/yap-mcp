@@ -1,0 +1,16 @@
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    properties:
+      cacheDir:
+        type: string
+        description: "Optional local directory for caching the NVIDIA Parakeet TDT v3 speech model"
+    required: []
+  commandFunction: |-
+    (config) => ({
+      command: 'node',
+      args: ['src/index.js'],
+      env: config && config.cacheDir ? { YAP_MCP_CACHE: config.cacheDir } : {}
+    })
+  exampleConfig: {}
