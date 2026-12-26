@@ -1,8 +1,8 @@
 {
   "name": "yap-mcp",
   "displayName": "Yap: On-Device Speech to Text (MCP)",
-  "description": "Transcribe audio and video files on your computer from Copilot chat and agent mode, and search your Yap dictations. No upload, no API key.",
-  "version": "1.0.0",
+  "description": "Transcribe audio and video files locally in Copilot/Cursor agent mode, search Yap dictations, and sync codebase terms to local Yap Words. No upload, no API key.",
+  "version": "1.1.0",
   "publisher": "yapapp",
   "license": "MIT",
   "icon": "icon.png",
