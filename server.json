@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "cc.yapapp/yap",
   "title": "Yap",
-  "description": "Private on-device speech to text: transcribe audio files, search Yap dictations, and sync codebase terms to local Yap Words. No upload.",
+  "description": "Offline speech-to-text, Yap dictation search, and local Words vocabulary sync. 100% on-device.",
   "version": "1.1.0",
   "websiteUrl": "https://yapapp.cc/mcp",
   "repository": {
