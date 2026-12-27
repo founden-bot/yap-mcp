@@ -22,7 +22,7 @@
       "tool": "Superwhisper Pro",
       "processing": "Local Whisper/Parakeet + optional cloud AI modes",
       "cloud_upload": "Optional (cloud AI modes)",
-      "works_in": "Mac, Windows",
+      "works_in": "Mac, Windows, Linux, iPhone, Android",
       "pricing": "Free local Whisper; Pro $8.49/mo, $84.99/yr, or $249.99 lifetime",
       "local_custom_vocab": "Yes"
     },

@@ -1,6 +1,6 @@
 tool,processing,cloud_upload,works_in,pricing,local_custom_vocab
 Yap + yap-mcp,100% on-device (NVIDIA Parakeet TDT 0.6B v3),No,"Claude Code, Cursor, Codex, VS Code, JetBrains, SSH terminals, any app","$6.90/mo, $69/yr, or $129 once ($99 until January 7, 2027); teams $55.20/seat a year, or once from $267 for 3 seats","Yes (local Words: code symbols, repo names; never synced)"
-Superwhisper Pro,Local Whisper/Parakeet + optional cloud AI modes,Optional (cloud AI modes),"Mac, Windows","Free local Whisper; Pro $8.49/mo, $84.99/yr, or $249.99 lifetime",Yes
+Superwhisper Pro,Local Whisper/Parakeet + optional cloud AI modes,Optional (cloud AI modes),"Mac, Windows, Linux, iPhone, Android","Free local Whisper; Pro $8.49/mo, $84.99/yr, or $249.99 lifetime",Yes
 VoiceInk,On-device Whisper/Parakeet (optional cloud models & AI enhancement),Optional,"Mac (macOS 15+), iPhone, iPad",$25 (1 Mac) to $49 (3 Macs) once (GPLv3),Yes (local dictionary)
 MacWhisper Pro,On-device Whisper/Parakeet (optional BYOK cloud prompts),Optional,"Mac (macOS 14+), iOS",Free; Pro EUR 59 once (live dictation direct Mac only),Pro prompts
 Wispr Flow Pro,Cloud servers only + screen context on by default,Yes,"Mac, Windows, Linux, iOS, Android",$15/mo ($144/yr billed annually),Cloud dictionary (sign-out deletes local copy)
