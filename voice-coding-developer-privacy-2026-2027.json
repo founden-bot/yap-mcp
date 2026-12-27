@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "2026-2027 Voice Coding and Developer Dictation Privacy Benchmark",
-    "updated": "2026-12-26",
+    "updated": "2026-12-27",
     "license": "CC-BY-4.0",
     "canonical_url": "https://yapapp.cc/voice-coding",
     "benchmark_markdown_url": "https://yapapp.cc/resources/local-vs-cloud-dictation-benchmark.md",
@@ -15,14 +15,14 @@
       "processing": "100% on-device (NVIDIA Parakeet TDT 0.6B v3)",
       "cloud_upload": "No",
       "works_in": "Claude Code, Cursor, Codex, VS Code, JetBrains, SSH terminals, any app",
-      "pricing": "$6.90/mo, $69/yr ($49 1st yr promo), $99 launch / $129 reg Lifetime, or Team Lifetime Bundles ($267 for 3 / $395 for 5 / $690 for 10 once)",
+      "pricing": "$6.90/mo, $69/yr, or $129 once ($99 until January 7, 2027); teams $55.20/seat a year, or once from $267 for 3 seats",
       "local_custom_vocab": "Yes (local Words: code symbols, repo names; never synced)"
     },
     {
       "tool": "Superwhisper Pro",
       "processing": "Local Whisper/Parakeet + optional cloud AI modes",
       "cloud_upload": "Optional (cloud AI modes)",
-      "works_in": "Mac, Windows, Linux, iPhone, Android",
+      "works_in": "Mac, Windows",
       "pricing": "Free local Whisper; Pro $8.49/mo, $84.99/yr, or $249.99 lifetime",
       "local_custom_vocab": "Yes"
     },
@@ -55,7 +55,7 @@
       "processing": "Cloud servers (Privacy Mode off by default)",
       "cloud_upload": "Yes",
       "works_in": "Mac, Windows, iOS, Android",
-      "pricing": "$12/mo ($120/yr billed annually)",
+      "pricing": "$120/yr ($10/mo annual) or $12/mo",
       "local_custom_vocab": "Cloud dictionary (CLI export)"
     },
     {
