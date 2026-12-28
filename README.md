@@ -4,6 +4,8 @@ Give Claude, Cursor, VS Code, Windsurf or any MCP client the ability to **transc
 
 Yap MCP uses NVIDIA Parakeet TDT v3 through sherpa-onnx, on your CPU. The server downloads the speech model once (about 670 MB) and verifies its checksum. It processes audio locally. Your assistant receives the text it requests.
 
+**Verify your exact privacy & offline workflow before installing:** Check OS support, outbound firewall allowlists, SHA-256 verification commands, and a live zero-upload browser test at [yapapp.cc/verify?role=developer](https://yapapp.cc/verify?role=developer&utm_source=github&utm_medium=readme&utm_campaign=mac-mcp&utm_content=verify).
+
 **Want to dictate a live prompt?** The server takes files. The [Mac app](https://yapapp.cc/mac?utm_source=github&utm_medium=readme&utm_campaign=mac-mcp&utm_content=live) takes microphone input and types into your editor or terminal. [Try a prompt in Claude Code or Cursor](#dictate-a-prompt-on-mac).
 
 ## Tools
