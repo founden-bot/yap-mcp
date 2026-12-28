@@ -8,6 +8,9 @@ Yap MCP uses NVIDIA Parakeet TDT v3 through sherpa-onnx, on your CPU. The server
 
 **Want to dictate a live prompt?** The server takes files. The [Mac app](https://yapapp.cc/mac?utm_source=github&utm_medium=readme&utm_campaign=mac-mcp&utm_content=live) takes microphone input and types into your editor or terminal. [Try a prompt in Claude Code or Cursor](#dictate-a-prompt-on-mac).
 
+
+**Need browser-local audio transcription without installing MCP or Node.js?** Drop any confidential recording into the zero-upload local FileTranscriber with an interactive Airplane Mode proof, printable HIPAA/GDPR/ABA Rule 1.6/IRB IT procurement kits, and solo or multi-seat Stripe checkout at [yapapp.cc/offline-transcription](https://yapapp.cc/offline-transcription?utm_source=github&utm_medium=readme&utm_campaign=yap-mcp-dec2026).
+
 ## Tools
 
 | Tool | What it does |
