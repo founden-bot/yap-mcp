@@ -50,7 +50,7 @@ claude mcp add yap -- npx -y github:founden-bot/yap-mcp
 
 **Claude Code plugin**: `/plugin marketplace add founden-bot/yap-mcp`, then `/plugin install yap@yap`. The plugin runs the server from its own folder (`node ${CLAUDE_PLUGIN_ROOT}/src/index.js`) with the dependencies pinned in `package-lock.json`, and adds the `transcribe-recordings` and `sync-codebase-words` skills.
 
-**Gemini CLI**: `gemini extensions install https://github.com/founden-bot/yap-mcp`.
+**Gemini CLI (v1.2.0, official gallery)**: `gemini extensions install https://github.com/founden-bot/yap-mcp` - ships `GEMINI.md` context plus `/yap:transcribe`, `/yap:dictations`, and `/yap:words` slash commands (zero API key, 100% local).
 
 **Cursor, Windsurf, VS Code, Cline, Zed and other clients**: add a stdio server with command `npx` and arguments `-y github:founden-bot/yap-mcp`.
 
