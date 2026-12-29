@@ -19,7 +19,7 @@
     {
       "registryType": "npm",
       "registryBaseUrl": "https://registry.npmjs.org",
-      "identifier": "yap-mcp",
+      "identifier": "@yapapp-cc/yap-mcp",
       "version": "1.2.0",
       "transport": {
         "type": "stdio"
