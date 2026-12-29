@@ -7,12 +7,12 @@ Give Claude, Cursor, VS Code, Windsurf or any MCP client the ability to **transc
 
 Yap MCP uses NVIDIA Parakeet TDT v3 through sherpa-onnx, on your CPU. The server downloads the speech model once (about 670 MB) and verifies its checksum. It processes audio locally. Your assistant receives the text it requests.
 
-**Verify your exact privacy & offline workflow before installing:** Check OS support, outbound firewall allowlists, SHA-256 verification commands, and a live zero-upload browser test at [yapapp.cc/verify?role=developer](https://yapapp.cc/verify?role=developer&utm_source=github&utm_medium=readme&utm_campaign=mac-mcp&utm_content=verify).
+**Verify your exact privacy & offline workflow before installing:** Check OS support, outbound firewall allowlists, SHA-256 verification commands, and a browser connectivity check at [yapapp.cc/verify?role=developer](https://yapapp.cc/verify?role=developer&utm_source=github&utm_medium=readme&utm_campaign=mac-mcp&utm_content=verify).
 
 **Want to dictate a live prompt?** The server takes files. The [Mac app](https://yapapp.cc/mac?utm_source=github&utm_medium=readme&utm_campaign=mac-mcp&utm_content=live) takes microphone input and types into your editor or terminal. [Try a prompt in Claude Code or Cursor](#dictate-a-prompt-on-mac).
 
 
-**Need browser-local audio transcription without installing MCP or Node.js?** Drop any confidential recording into the zero-upload local FileTranscriber with an interactive Airplane Mode proof, printable HIPAA/GDPR/ABA Rule 1.6/IRB IT procurement kits, and solo or multi-seat Stripe checkout at [yapapp.cc/offline-transcription](https://yapapp.cc/offline-transcription?utm_source=github&utm_medium=readme&utm_campaign=yap-mcp-dec2026).
+**Which part works offline?** [Read the network isolation test for the signed Mac recognizer](https://github.com/founden-bot/yap-checks/blob/02e258ebdf72db2328ce578bc82cfef6e6321951/engine.mjs). The [Mac app](https://yapapp.cc/mac?utm_source=github&utm_medium=readme&utm_campaign=mac_offline_test&utm_content=yap-mcp) can type into an editor with the network disconnected after setup. MCP passes requested text to your assistant, which may need a connection. To try a file without installing either, [transcribe a non-sensitive clip in your browser](https://yapapp.cc/audio-to-text?utm_source=github&utm_medium=readme&utm_campaign=mac_offline_test&utm_content=yap-mcp).
 
 ## Tools
 
