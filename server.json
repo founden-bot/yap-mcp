@@ -3,7 +3,7 @@
   "name": "cc.yapapp/yap",
   "title": "Yap",
   "description": "Offline speech-to-text, Yap dictation search, and local Words vocabulary sync. 100% on-device.",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "websiteUrl": "https://yapapp.cc/mcp",
   "repository": {
     "url": "https://github.com/founden-bot/yap-mcp",
@@ -17,9 +17,18 @@
   ],
   "packages": [
     {
+      "registryType": "npm",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "identifier": "yap-mcp",
+      "version": "1.2.0",
+      "transport": {
+        "type": "stdio"
+      }
+    },
+    {
       "registryType": "mcpb",
-      "identifier": "https://github.com/founden-bot/yap-mcp/releases/download/v1.1.0/yap.mcpb",
-      "fileSha256": "14f3f352d06a790ad28cc725bbe776400e650e47821a626dbc81df978d3b2c07",
+      "identifier": "https://github.com/founden-bot/yap-mcp/releases/download/v1.2.0/yap.mcpb",
+      "fileSha256": "14dd47e549ea0cc3af4469139d1806c050ee52c54a8abd17339a39187acbc14d",
       "transport": {
         "type": "stdio"
       }
