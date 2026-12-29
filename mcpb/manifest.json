@@ -2,7 +2,7 @@
   "manifest_version": "0.3",
   "name": "yap",
   "display_name": "Yap: on-device speech to text",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Transcribe audio files, search Yap dictations, and manage local Yap Words vocabulary privately on your computer. No upload, no API key.",
   "long_description": "Yap gives Claude private speech to text. Ask it to transcribe a voice memo, an interview, a lecture or a meeting recording on your computer (WAV, MP3, M4A, MP4, FLAC, OGG, WebM and more, any length, 25 European languages detected automatically), with optional timestamps.\n\nRecognition runs locally with NVIDIA Parakeet TDT v3, the same engine as the Yap dictation app: audio never leaves your machine. The first transcription downloads the speech model once (about 670 MB, checksum verified).\n\nIf you use the Yap app on this computer, Claude can also search what you dictated (read-only). Yap for Mac and Windows: https://yapapp.cc",
   "author": { "name": "Yap (O-mega Enterprise Inc.)", "email": "hello@yapapp.cc", "url": "https://yapapp.cc" },
