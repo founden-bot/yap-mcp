@@ -1,0 +1,13 @@
+description = "Sync project symbols, acronyms, or names into Yap's local Custom Words dictionary offline."
+prompt = """
+Help the user teach Yap how to spell names, codebase symbols, library names, or domain acronyms offline using the `yap` MCP server's `list_custom_words` and `add_custom_words` tools.
+
+Rules:
+- First inspect the existing vocabulary with `list_custom_words` so you do not propose duplicates.
+- If the user gave specific words below, add them cleanly with `add_custom_words`. If they asked to scan the current repo, extract up to 25 high-signal technical identifiers, package names, or proper nouns from the repo's manifest/README/source, show the concise list, and save them with `add_custom_words` (local 0600 atomic write to `custom-words.json`).
+- Keep entries concise (under 64 characters) and include common phonetic misheard spellings where helpful.
+- If Yap is not installed yet, point the user to https://yapapp.cc/switch?utm_source=gemini-cli&utm_medium=command&utm_campaign=yap-words
+
+Request:
+{{args}}
+"""
