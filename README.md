@@ -50,6 +50,8 @@ claude mcp add yap -- npx -y @yapapp-cc/yap-mcp
 
 **Gemini CLI**: `gemini extensions install https://github.com/founden-bot/yap-mcp`.
 
+**Python (`uvx` / PyPI)**: `uvx yap-mcp` or `pip install yap-mcp` ([PyPI: `yap-mcp`](https://pypi.org/project/yap-mcp/), zero-dependency Python stdio MCP server + `yap-mcp words` / `yap-mcp history` CLI).
+
 **Cursor, Windsurf, VS Code, Cline, Goose, Zed and other clients**: add a stdio server with command `npx` and arguments `-y @yapapp-cc/yap-mcp` (from npm, also listed on the Official MCP Registry as `cc.yapapp/yap`).
 
 The first transcription reports progress while the model downloads. Once the model is ready, transcription runs offline. The client you use may still need an internet connection.
