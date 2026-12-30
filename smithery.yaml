@@ -3,14 +3,25 @@ startCommand:
   configSchema:
     type: object
     properties:
-      cacheDir:
+      yapMcpCache:
         type: string
-        description: "Optional local directory for caching the NVIDIA Parakeet TDT v3 speech model"
-    required: []
+        description: Optional custom directory for the one-time local Parakeet speech model cache (~670 MB).
+      yapHistoryFile:
+        type: string
+        description: Optional explicit path to Yap desktop history.sqlite (auto-detected on macOS and Windows).
+      yapWordsFile:
+        type: string
+        description: Optional explicit path to Yap desktop custom-words.json (auto-detected on macOS and Windows).
   commandFunction: |-
     (config) => ({
-      command: 'node',
-      args: ['src/index.js'],
-      env: config && config.cacheDir ? { YAP_MCP_CACHE: config.cacheDir } : {}
+      command: "node",
+      args: ["src/index.js"],
+      env: {
+        ...(config.yapMcpCache ? { YAP_MCP_CACHE: config.yapMcpCache } : {}),
+        ...(config.yapHistoryFile ? { YAP_HISTORY_FILE: config.yapHistoryFile } : {}),
+        ...(config.yapWordsFile ? { YAP_WORDS_FILE: config.yapWordsFile } : {}),
+      },
     })
-  exampleConfig: {}
+build:
+  dockerfile: Dockerfile
+  dockerBuildPath: .
