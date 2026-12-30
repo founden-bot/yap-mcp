@@ -1,18 +1,16 @@
 # Yap MCP: private, on-device speech to text for AI assistants
 
-**Languages:** [English](README.md) · [Deutsch (DACH / DSGVO)](README.de.md) · [Português (Brasil & Portugal / LGPD)](README.pt-BR.md)
-
-
 Give Claude, Cursor, VS Code, Windsurf or any MCP client the ability to **transcribe audio files on your own computer**, and to **search what you dictated with the Yap app**. No upload, no API key, no account.
 
 Yap MCP uses NVIDIA Parakeet TDT v3 through sherpa-onnx, on your CPU. The server downloads the speech model once (about 670 MB) and verifies its checksum. It processes audio locally. Your assistant receives the text it requests.
 
-**Verify your exact privacy & offline workflow before installing:** Check OS support, outbound firewall allowlists, SHA-256 verification commands, and a browser connectivity check at [yapapp.cc/verify?role=developer](https://yapapp.cc/verify?role=developer&utm_source=github&utm_medium=readme&utm_campaign=mac-mcp&utm_content=verify).
-
 **Want to dictate a live prompt?** The server takes files. The [Mac app](https://yapapp.cc/mac?utm_source=github&utm_medium=readme&utm_campaign=mac-mcp&utm_content=live) takes microphone input and types into your editor or terminal. [Try a prompt in Claude Code or Cursor](#dictate-a-prompt-on-mac).
 
+## Product Walkthrough Demos (Apple Silicon Mac)
 
-**Which part works offline?** [Read the network isolation test for the signed Mac recognizer](https://github.com/founden-bot/yap-checks/blob/02e258ebdf72db2328ce578bc82cfef6e6321951/engine.mjs). The [Mac app](https://yapapp.cc/mac?utm_source=github&utm_medium=readme&utm_campaign=mac_offline_test&utm_content=yap-mcp) can type into an editor with the network disconnected after setup. MCP passes requested text to your assistant, which may need a connection. To test local speech before installing, [load the English browser model](https://yapapp.cc/offline-test?utm_source=github&utm_medium=readme&utm_campaign=mac_offline_test&utm_content=mcp-clip), disconnect and choose a short clip. This checks the browser model only.
+- **Offline Voice Coding & Local Audio-to-Text on Mac (57s):** [Watch on YouTube](https://youtu.be/LyuFIJhJ3Yo) ([MP4 download](https://github.com/founden-bot/yap-mcp/releases/download/v1.1.0/yap-offline-voice-coding-mac-demo.mp4))
+- **Private Offline Mac Dictation for Writers, Clinicians & Teams (60s):** [Watch on YouTube](https://youtu.be/-yBC3hoR2hU) ([MP4 download](https://github.com/founden-bot/offline-voice-coding-kit/releases/download/v1.2.0/yap-private-mac-dictation-teams-demo.mp4))
+- Try the [free local browser audio transcriber](https://yapapp.cc/audio-to-text?utm_source=github&utm_medium=readme&utm_campaign=mac-mcp&utm_content=transcriber), estimate savings in the [3-Year Offline vs Cloud Dictation Cost Calculator](https://yapapp.cc/calculator?profile=developers&utm_source=github&utm_medium=readme&utm_campaign=mac-mcp&utm_content=calculator), or own [Yap Pro Lifetime ($99 launch through Jan 7, zero-login Stripe checkout)](https://yapapp.cc/pricing?utm_source=github&utm_medium=readme&utm_campaign=mac-mcp&utm_content=lifetime#prepaid) / [Team Lifetime packs](https://yapapp.cc/teams/lifetime?utm_source=github&utm_medium=readme&utm_campaign=mac-mcp&utm_content=teams#order).
 
 ## Tools
 
@@ -35,7 +33,7 @@ Requires Node.js 20 or newer (22.13+ for `search_dictations`). macOS (Apple Sili
 ```json
 {
   "mcpServers": {
-    "yap": { "command": "npx", "args": ["-y", "github:founden-bot/yap-mcp"] }
+    "yap": { "command": "npx", "args": ["-y", "@yapapp-cc/yap-mcp"] }
   }
 }
 ```
@@ -45,20 +43,20 @@ Requires Node.js 20 or newer (22.13+ for `search_dictations`). macOS (Apple Sili
 **Claude Code**:
 
 ```sh
-claude mcp add yap -- npx -y github:founden-bot/yap-mcp
+claude mcp add yap -- npx -y @yapapp-cc/yap-mcp
 ```
 
 **Claude Code plugin**: `/plugin marketplace add founden-bot/yap-mcp`, then `/plugin install yap@yap`. The plugin runs the server from its own folder (`node ${CLAUDE_PLUGIN_ROOT}/src/index.js`) with the dependencies pinned in `package-lock.json`, and adds the `transcribe-recordings` and `sync-codebase-words` skills.
 
-**Gemini CLI (v1.2.0, official gallery)**: `gemini extensions install https://github.com/founden-bot/yap-mcp` - ships `GEMINI.md` context plus `/yap:transcribe`, `/yap:dictations`, and `/yap:words` slash commands (zero API key, 100% local).
+**Gemini CLI**: `gemini extensions install https://github.com/founden-bot/yap-mcp`.
 
-**Cursor, Windsurf, VS Code, Cline, Zed and other clients**: add a stdio server with command `npx` and arguments `-y github:founden-bot/yap-mcp`.
+**Cursor, Windsurf, VS Code, Cline, Goose, Zed and other clients**: add a stdio server with command `npx` and arguments `-y @yapapp-cc/yap-mcp` (from npm, also listed on the Official MCP Registry as `cc.yapapp/yap`).
 
 The first transcription reports progress while the model downloads. Once the model is ready, transcription runs offline. The client you use may still need an internet connection.
 
 ## In the terminal
 
-The same engine as a command: `npx -y -p github:founden-bot/yap-mcp yap-transcribe memo.m4a` prints the transcript (add `--timestamps` for start times, several files at once are fine).
+The same engine as a command: `npx -y -p @yapapp-cc/yap-mcp yap-transcribe memo.m4a` prints the transcript (add `--timestamps` for start times, several files at once are fine).
 
 ## Languages
 
@@ -80,19 +78,8 @@ Use the [direct download](https://yapapp.cc/mac?utm_source=github&utm_medium=rea
 
 Live dictation works without MCP. The server is free. The [desktop app plans](https://yapapp.cc/pricing?utm_source=github&utm_medium=readme&utm_campaign=mac-mcp&utm_content=plans) cover live dictation. See [developer setup and comparisons](https://yapapp.cc/blog/best-dictation-app-for-mac-developers-2027?utm_source=github&utm_medium=readme&utm_campaign=mac-mcp&utm_content=comparison) or [the server guide](https://yapapp.cc/mcp?utm_source=github&utm_medium=readme&utm_campaign=mac-mcp&utm_content=guide).
 
-- **Try local transcription in your browser (zero install):** [yapapp.cc/audio-to-text](https://yapapp.cc/audio-to-text?utm_source=github&utm_medium=readme&utm_campaign=mac-mcp&utm_content=demo)
-- **Developer 3-Year Cost Calculator & Voice-Coding Playbook:** [3-Year Savings Calculator](https://yapapp.cc/calculator?profile=developers&utm_source=github&utm_medium=readme&utm_campaign=mac-mcp&utm_content=calculator) · [Claude Code & Cursor Local Playbook](https://yapapp.cc/playbooks/claude-code-cursor-local-voice-coding?utm_source=github&utm_medium=readme&utm_campaign=mac-mcp&utm_content=playbook)
-- **Zero-Login Stripe Checkout:** [Own Yap Pro Lifetime ($99 launch through Jan 7, regular $129 once)](https://yapapp.cc/pricing?utm_source=github&utm_medium=readme&utm_campaign=mac-mcp&utm_content=lifetime#prepaid) or [5-Seat Team Lifetime Pack ($395 once with VAT/EIN invoice)](https://yapapp.cc/teams/lifetime?seats=5&utm_source=github&utm_medium=readme&utm_campaign=mac-mcp&utm_content=teams#order).
-
-## Real Product Walkthrough Demos (Recorded on Apple Silicon Mac)
-
-- **[Watch Demo 1 (57s MP4): Offline Voice Coding, Live Local Browser Transcription & 3-Year Savings Calculator](https://github.com/founden-bot/offline-voice-coding-kit/releases/download/v1.2.0/yap-offline-voice-coding-mac-demo.mp4) ([Watch on YouTube](https://youtu.be/LyuFIJhJ3Yo))**
-- **[Watch Demo 2 (60s MP4): Private Offline Dictation for Writers, Clinicians, HIPAA/GDPR Teams & Zero-Login Stripe Checkout](https://youtu.be/-yBC3hoR2hU) ([MP4 download](https://github.com/founden-bot/offline-voice-coding-kit/releases/download/v1.2.0/yap-private-mac-dictation-teams-demo.mp4))**
-
 ## License
 
 MIT for this code. The speech model is NVIDIA Parakeet TDT 0.6B v3 (CC-BY-4.0), ONNX conversion by the sherpa-onnx project (Apache-2.0).
 
 Made by [Yap](https://yapapp.cc), O-mega Enterprise Inc. Questions: hello@yapapp.cc
-
-- **Self-hosted Nextcloud & LibreOffice Writer:** [Yap for Nextcloud (AGPL-3.0, browser-local Whisper, zero GPU server)](https://yapapp.cc/nextcloud?utm_source=github&utm_medium=readme&utm_campaign=yap-mcp&utm_content=nextcloud) ([Deutsch](https://yapapp.cc/de/nextcloud)) and [Yap for LibreOffice Writer (.oxt, MIT)](https://yapapp.cc/libreoffice?utm_source=github&utm_medium=readme&utm_campaign=yap-mcp&utm_content=libreoffice) ([Deutsch](https://yapapp.cc/de/libreoffice)).
