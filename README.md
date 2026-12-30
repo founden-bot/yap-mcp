@@ -80,6 +80,10 @@ Use the [direct download](https://yapapp.cc/mac?utm_source=github&utm_medium=rea
 
 Live dictation works without MCP. The server is free. The [desktop app plans](https://yapapp.cc/pricing?utm_source=github&utm_medium=readme&utm_campaign=mac-mcp&utm_content=plans) cover live dictation. See [developer setup and comparisons](https://yapapp.cc/blog/best-dictation-app-for-mac-developers-2027?utm_source=github&utm_medium=readme&utm_campaign=mac-mcp&utm_content=comparison) or [the server guide](https://yapapp.cc/mcp?utm_source=github&utm_medium=readme&utm_campaign=mac-mcp&utm_content=guide).
 
+
+- **Switch from Wispr Flow, Superwhisper, MacWhisper, or Dragon & convert `custom-words.json` in browser:** [yapapp.cc/switch](https://yapapp.cc/switch?utm_source=github&utm_medium=readme&utm_campaign=yap-mcp)
+- **Glama MCP Directory:** [glama.ai/mcp/servers/founden-bot/yap-mcp](https://glama.ai/mcp/servers/founden-bot/yap-mcp)
+
 ## License
 
 MIT for this code. The speech model is NVIDIA Parakeet TDT 0.6B v3 (CC-BY-4.0), ONNX conversion by the sherpa-onnx project (Apache-2.0).
