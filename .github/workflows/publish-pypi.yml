@@ -1,0 +1,27 @@
+name: Publish yap-mcp to PyPI
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "pypi-v*"
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - name: Run Python tests
+        working-directory: python
+        run: python3 -m unittest discover -s tests -v
+      - name: Build wheel and sdist
+        working-directory: python
+        run: uv build
+      - name: Publish to PyPI via Trusted Publishing
+        uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          packages-dir: python/dist/
