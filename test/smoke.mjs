@@ -36,9 +36,10 @@ insert.run('c', 'Old note about the budget.', Date.now() - 40 * 86400000, 'copie
 db.close();
 
 const wordsFile = path.join(work, 'custom-words.json');
-fs.writeFileSync(wordsFile, JSON.stringify({ words: [{ word: 'Parakeet', heard: ['para keet'] }], declined: [{ word: 'Thorsten', heard: 'Touristen' }] }) + '\n');
+const manyDeclined = Array.from({ length: 2100 }, (_, i) => ({ word: `d${i}`, heard: `h${i}` }));
+fs.writeFileSync(wordsFile, JSON.stringify({ schemaVersion: 2, words: [{ word: 'Parakeet', heard: ['para keet'], note: 'keep' }], declined: [{ word: 'Thorsten', heard: 'Touristen' }, ...manyDeclined] }) + '\n');
 
-const client = new Client({ name: 'yap-mcp-smoke', version: '1.1.0' });
+const client = new Client({ name: 'yap-mcp-smoke', version: '1.2.1' });
 await client.connect(new StdioClientTransport({ command: process.execPath, args: [path.join(root, 'src', 'index.js')], env: { ...process.env, YAP_HISTORY_FILE: historyFile, YAP_WORDS_FILE: wordsFile }, stderr: 'inherit' }));
 const call = async (name, args = {}) => (await client.callTool({ name, arguments: args }, undefined, { timeout: 120000 })).content[0].text;
 
@@ -51,7 +52,10 @@ const added = await call('add_custom_words', { words: [{ word: 'SupabaseClient',
 assert.match(added, /Added 1: SupabaseClient/);
 assert.match(added, /Updated 1: Parakeet/);
 const savedWords = JSON.parse(fs.readFileSync(wordsFile, 'utf8'));
-assert.deepEqual(savedWords.declined, [{ word: 'Thorsten', heard: 'Touristen' }]);
+assert.equal(savedWords.schemaVersion, 2);
+assert.equal(savedWords.words[0].note, 'keep');
+assert.equal(savedWords.declined.length, 2101);
+assert.deepEqual(savedWords.declined[0], { word: 'Thorsten', heard: 'Touristen' });
 assert.equal(savedWords.words.length, 2);
 if (process.platform !== 'win32') assert.equal(fs.statSync(wordsFile).mode & 0o777, 0o600);
 

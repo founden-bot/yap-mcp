@@ -1,0 +1,9 @@
+node_modules
+test
+scripts
+extension
+.git
+.gitignore
+*.vsix
+*.mcpb
+*.tgz

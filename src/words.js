@@ -1,12 +1,12 @@
 // Local custom vocabulary (Words) for the Yap desktop app (Mac and Windows).
 // Reads and updates custom-words.json strictly on this computer using atomic 0600 writes
-// that preserve existing entries and declined proposals. Zero network requests.
+// that preserve existing entries, unrecognized fields, and all declined proposals. Zero network requests.
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 
 const MAX_WORD_LENGTH = 80;
-const MAX_DECLINED = 2000;
 
 export function yapDataDirs() {
   if (process.platform === 'darwin') {
@@ -21,10 +21,22 @@ export function yapDataDirs() {
 }
 
 function dirMtime(dir) {
-  for (const rel of ['custom-words.json', path.join('dictation-history', 'history.sqlite'), '.']) {
-    try { return fs.statSync(path.join(dir, rel)).mtimeMs; } catch { continue; }
+  let latest = 0;
+  for (const rel of [
+    'custom-words.json',
+    path.join('dictation-history', 'history.sqlite'),
+    path.join('dictation-history', 'history.sqlite-wal'),
+    path.join('dictation-history', 'history.sqlite-shm'),
+    '.',
+  ]) {
+    try {
+      const mtime = fs.statSync(path.join(dir, rel)).mtimeMs;
+      if (mtime > latest) latest = mtime;
+    } catch {
+      continue;
+    }
   }
-  return 0;
+  return latest;
 }
 
 export function resolveWordsFile() {
@@ -35,33 +47,57 @@ export function resolveWordsFile() {
   return path.join(existing[0], 'custom-words.json');
 }
 
+function isPlainObject(value) {
+  return value !== null && typeof value === 'object' && !Array.isArray(value);
+}
+
 function readStore(file) {
-  if (!fs.existsSync(file)) return { words: [], declined: [] };
-  try {
-    const raw = JSON.parse(fs.readFileSync(file, 'utf8'));
-    const words = Array.isArray(raw.words)
-      ? raw.words
-          .filter(item => item && typeof item.word === 'string' && Array.isArray(item.heard) && item.heard.every(h => typeof h === 'string'))
-          .map(item => ({ word: item.word, heard: [...item.heard] }))
-      : [];
-    const declined = Array.isArray(raw.declined)
-      ? raw.declined
-          .filter(item => item && typeof item.word === 'string' && typeof item.heard === 'string')
-          .map(item => ({ word: item.word, heard: item.heard }))
-          .slice(-MAX_DECLINED)
-      : [];
-    return { words, declined };
-  } catch {
-    return { words: [], declined: [] };
+  if (!fs.existsSync(file)) return { extra: {}, words: [], declined: [] };
+  const text = fs.readFileSync(file, 'utf8');
+  if (!text.trim()) {
+    throw new Error('Existing custom-words.json is empty; aborting to prevent vocabulary loss.');
   }
+  let raw;
+  try {
+    raw = JSON.parse(text);
+  } catch (err) {
+    throw new Error(`Existing custom-words.json contains invalid JSON (${err.message}); aborting to prevent vocabulary loss.`);
+  }
+  if (!isPlainObject(raw)) {
+    throw new Error('Existing custom-words.json must contain a JSON object; aborting to prevent vocabulary loss.');
+  }
+  if (raw.words !== undefined && !Array.isArray(raw.words)) {
+    throw new Error('Existing custom-words.json has a non-array "words" field; aborting to prevent vocabulary loss.');
+  }
+  if (raw.declined !== undefined && !Array.isArray(raw.declined)) {
+    throw new Error('Existing custom-words.json has a non-array "declined" field; aborting to prevent vocabulary loss.');
+  }
+  const extra = {};
+  for (const [k, v] of Object.entries(raw)) {
+    if (k !== 'words' && k !== 'declined') extra[k] = v;
+  }
+  const words = (raw.words || []).map((item, idx) => {
+    if (!isPlainObject(item) || typeof item.word !== 'string') {
+      throw new Error(`Existing custom-words.json has an invalid word entry at index ${idx}; aborting.`);
+    }
+    return { ...item, word: item.word, heard: Array.isArray(item.heard) ? [...item.heard] : [] };
+  });
+  const declined = Array.isArray(raw.declined) ? raw.declined.map(d => (isPlainObject(d) ? { ...d } : d)) : [];
+  return { extra, words, declined };
 }
 
 function writeStore(file, store) {
   const dir = path.dirname(file);
   fs.mkdirSync(dir, { recursive: true, mode: 0o700 });
-  const tmp = `${file}.tmp`;
-  fs.writeFileSync(tmp, `${JSON.stringify({ words: store.words, declined: store.declined })}\n`, { mode: 0o600 });
-  fs.renameSync(tmp, file);
+  const tmp = `${file}.${crypto.randomUUID()}.tmp`;
+  const payload = { ...store.extra, words: store.words, declined: store.declined };
+  try {
+    fs.writeFileSync(tmp, `${JSON.stringify(payload)}\n`, { mode: 0o600 });
+    fs.renameSync(tmp, file);
+  } catch (err) {
+    try { fs.rmSync(tmp, { force: true }); } catch {}
+    throw err;
+  }
 }
 
 const cleanTerm = value => String(value ?? '').trim().replace(/\s+/g, ' ');
