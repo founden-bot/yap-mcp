@@ -1,0 +1,60 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "yap-mcp"
+version = "1.0.0"
+description = "Private, on-device speech-to-text MCP server and CLI for Yap: search local dictations, sync codebase terms to local Custom Words, and transcribe local audio with zero cloud uploads."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+authors = [
+  { name = "Yap (O-mega Enterprise Inc.)", email = "hello@yapapp.cc" }
+]
+keywords = [
+  "mcp",
+  "model-context-protocol",
+  "speech-to-text",
+  "dictation",
+  "offline",
+  "transcription",
+  "voice-coding",
+  "claude",
+  "cursor",
+  "parakeet",
+  "privacy",
+  "yap"
+]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: MacOS",
+  "Operating System :: Microsoft :: Windows",
+  "Operating System :: POSIX :: Linux",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Multimedia :: Sound/Audio :: Speech",
+  "Topic :: Software Development :: Libraries",
+  "Topic :: Utilities"
+]
+
+[project.urls]
+Homepage = "https://yapapp.cc/mcp"
+Download = "https://yapapp.cc/voice-coding"
+Pricing = "https://yapapp.cc/pricing"
+Documentation = "https://yapapp.cc/mcp"
+Repository = "https://github.com/founden-bot/yap-mcp"
+Issues = "https://github.com/founden-bot/yap-mcp/issues"
+
+[project.scripts]
+yap-mcp = "yap_mcp.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/yap_mcp"]
