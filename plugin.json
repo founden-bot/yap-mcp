@@ -1,11 +1,25 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-  "name": "yap",
-  "version": "1.1.0",
-  "description": "Private, on-device speech to text: transcribe local audio files and search your Yap dictations. No upload, no API key.",
-  "author": { "name": "Yap (O-mega Enterprise Inc.)", "email": "hello@yapapp.cc", "url": "https://yapapp.cc" },
+  "name": "yap-dictation",
+  "version": "1.3.0",
+  "description": "Private 100% on-device voice dictation for Mac, Windows, iPhone, and Android: remote OAuth 2.1 MCP (https://yapapp.cc/api/mcp) for account status, custom-words.json generation, deterministic transcript polish, setup, and Pro checkout, plus local stdio MCP (@yapapp-cc/yap-mcp) for offline audio transcription.",
+  "author": {
+    "name": "Yap (O-mega Enterprise Inc.)",
+    "email": "hello@yapapp.cc",
+    "url": "https://yapapp.cc"
+  },
   "homepage": "https://yapapp.cc/mcp",
   "repository": "https://github.com/founden-bot/yap-mcp",
   "license": "MIT",
-  "keywords": ["speech-to-text", "transcription", "audio", "dictation", "offline", "privacy", "mcp"]
+  "logo": "assets/logo-400.png",
+  "keywords": [
+    "speech-to-text",
+    "transcription",
+    "audio",
+    "dictation",
+    "offline",
+    "privacy",
+    "mcp",
+    "custom-words"
+  ]
 }
