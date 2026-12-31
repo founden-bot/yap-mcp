@@ -12,7 +12,25 @@ Yap MCP uses NVIDIA Parakeet TDT v3 through sherpa-onnx, on your CPU. The server
 - **Private Offline Mac Dictation for Writers, Clinicians & Teams (60s):** [Watch on YouTube](https://youtu.be/-yBC3hoR2hU) ([MP4 download](https://github.com/founden-bot/offline-voice-coding-kit/releases/download/v1.2.0/yap-private-mac-dictation-teams-demo.mp4))
 - Try the [free local browser audio transcriber](https://yapapp.cc/audio-to-text?utm_source=github&utm_medium=readme&utm_campaign=mac-mcp&utm_content=transcriber), estimate savings in the [3-Year Offline vs Cloud Dictation Cost Calculator](https://yapapp.cc/calculator?profile=developers&utm_source=github&utm_medium=readme&utm_campaign=mac-mcp&utm_content=calculator), or own [Yap Pro Lifetime ($99 launch through Jan 7, zero-login Stripe checkout)](https://yapapp.cc/pricing?utm_source=github&utm_medium=readme&utm_campaign=mac-mcp&utm_content=lifetime#prepaid) / [Team Lifetime packs](https://yapapp.cc/teams/lifetime?utm_source=github&utm_medium=readme&utm_campaign=mac-mcp&utm_content=teams#order).
 
-## Tools
+## Remote OAuth 2.1 MCP Server (Grok Bot, Cursor, Claude, Codex)
+
+Connect directly without installing Node.js using Yap's hosted Streamable HTTP MCP server with OAuth 2.1 (RFC 9728 / RFC 8414 / PKCE S256):
+
+- **Endpoint:** `https://yapapp.cc/api/mcp`
+- **OAuth discovery:** `https://yapapp.cc/.well-known/oauth-protected-resource` and `https://yapapp.cc/.well-known/oauth-authorization-server`
+- **Remote tools (100% free to call, zero audio uploaded):** `check_account_status`, `get_upgrade_checkout_link`, `generate_custom_words`, `polish_dictated_text`, `get_download_and_setup`, and `compare_dictation_plans`.
+
+```json
+{
+  "mcpServers": {
+    "yap": {
+      "url": "https://yapapp.cc/api/mcp"
+    }
+  }
+}
+```
+
+## Local Tools (stdio, 100% on-device audio)
 
 | Tool | What it does |
 | --- | --- |
@@ -50,8 +68,6 @@ claude mcp add yap -- npx -y @yapapp-cc/yap-mcp
 
 **Gemini CLI**: `gemini extensions install https://github.com/founden-bot/yap-mcp`.
 
-**Python (`uvx` / PyPI)**: `uvx yap-mcp` or `pip install yap-mcp` ([PyPI: `yap-mcp`](https://pypi.org/project/yap-mcp/), zero-dependency Python stdio MCP server + `yap-mcp words` / `yap-mcp history` CLI).
-
 **Cursor, Windsurf, VS Code, Cline, Goose, Zed and other clients**: add a stdio server with command `npx` and arguments `-y @yapapp-cc/yap-mcp` (from npm, also listed on the Official MCP Registry as `cc.yapapp/yap`).
 
 The first transcription reports progress while the model downloads. Once the model is ready, transcription runs offline. The client you use may still need an internet connection.
@@ -80,17 +96,8 @@ Use the [direct download](https://yapapp.cc/mac?utm_source=github&utm_medium=rea
 
 Live dictation works without MCP. The server is free. The [desktop app plans](https://yapapp.cc/pricing?utm_source=github&utm_medium=readme&utm_campaign=mac-mcp&utm_content=plans) cover live dictation. See [developer setup and comparisons](https://yapapp.cc/blog/best-dictation-app-for-mac-developers-2027?utm_source=github&utm_medium=readme&utm_campaign=mac-mcp&utm_content=comparison) or [the server guide](https://yapapp.cc/mcp?utm_source=github&utm_medium=readme&utm_campaign=mac-mcp&utm_content=guide).
 
-
-- **Switch from Wispr Flow, Superwhisper, MacWhisper, or Dragon & convert `custom-words.json` in browser:** [yapapp.cc/switch](https://yapapp.cc/switch?utm_source=github&utm_medium=readme&utm_campaign=yap-mcp)
-- **Glama MCP Directory:** [glama.ai/mcp/servers/founden-bot/yap-mcp](https://glama.ai/mcp/servers/founden-bot/yap-mcp)
-
 ## License
 
 MIT for this code. The speech model is NVIDIA Parakeet TDT 0.6B v3 (CC-BY-4.0), ONNX conversion by the sherpa-onnx project (Apache-2.0).
 
 Made by [Yap](https://yapapp.cc), O-mega Enterprise Inc. Questions: hello@yapapp.cc
-
-## 2027 Desk Setup & Zero-Cloud Verification
-
-- **Return-to-Work Mac & Windows Setup Hub:** [yapapp.cc/back-to-work](https://yapapp.cc/back-to-work) (role workflows for writers, clinicians, legal/consulting pros, and developers, custom hotkey configuration, and direct Stripe / Setapp / Mac App Store / Homebrew access).
-- **Offline Audio Transcription & Airplane Mode Proof:** [yapapp.cc/offline-transcription](https://yapapp.cc/offline-transcription) (first 60 minutes per file free locally in your browser with zero cloud upload, verifiable in Airplane Mode, plus solo and multi-seat Team Lifetime licences).
