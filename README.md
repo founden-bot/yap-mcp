@@ -96,6 +96,20 @@ Use the [direct download](https://yapapp.cc/mac?utm_source=github&utm_medium=rea
 
 Live dictation works without MCP. The server is free. The [desktop app plans](https://yapapp.cc/pricing?utm_source=github&utm_medium=readme&utm_campaign=mac-mcp&utm_content=plans) cover live dictation. See [developer setup and comparisons](https://yapapp.cc/blog/best-dictation-app-for-mac-developers-2027?utm_source=github&utm_medium=readme&utm_campaign=mac-mcp&utm_content=comparison) or [the server guide](https://yapapp.cc/mcp?utm_source=github&utm_medium=readme&utm_campaign=mac-mcp&utm_content=guide).
 
+## 2027 Private Verticals, Instant Offline Audio-to-Text & Keyless AI Catalogs
+
+- **Instant Browser-Local Audio & Video Transcription (Zero Upload, 60 min/file free):** [yapapp.cc/audio-to-text](https://yapapp.cc/audio-to-text?utm_source=github&utm_medium=readme&utm_campaign=offgoogle-2027) (MP3, M4A, WAV, MP4, MOV, WebM; local Whisper + speaker labels + Word/TXT/Markdown/SRT/VTT; $9 one-month pass or $99 Lifetime with zero login)
+- **Privacy-Bound Professional Workflows (Mac, Windows & iPhone, Zero Cloud Retention):**
+  - Executives, founders & board work: [yapapp.cc/executives](https://yapapp.cc/executives?utm_source=github&utm_medium=readme&utm_campaign=offgoogle-2027)
+  - Confidential work under NDA & cloud-AI bans: [yapapp.cc/confidential-dictation](https://yapapp.cc/confidential-dictation?utm_source=github&utm_medium=readme&utm_campaign=offgoogle-2027)
+  - Legal (ABA Rule 1.6), medical/clinical notes (HIPAA-friendly), therapy (DAP/SOAP/BIRP), writers & developers: [yapapp.cc/lawyers](https://yapapp.cc/lawyers), [yapapp.cc/doctors](https://yapapp.cc/doctors), [yapapp.cc/therapists](https://yapapp.cc/therapists), [yapapp.cc/writers](https://yapapp.cc/writers), [yapapp.cc/voice-coding](https://yapapp.cc/voice-coding), [yapapp.cc/offline-transcription](https://yapapp.cc/offline-transcription)
+- **Keyless Structured JSON & Markdown Dossiers (No API Key, Robots Allowed):**
+  - Instant offline audio-to-text catalog: [yapapp.cc/audio-to-text.json](https://yapapp.cc/audio-to-text.json) | [free-offline-audio-to-text-transcription.md](https://yapapp.cc/resources/free-offline-audio-to-text-transcription.md)
+  - Mac dictation catalog & 12-app switcher: [yapapp.cc/mac-dictation.json](https://yapapp.cc/mac-dictation.json) | [yapapp.cc/dictation-switcher.json](https://yapapp.cc/dictation-switcher.json)
+  - Full AI discovery index: [yapapp.cc/.well-known/ai-catalog.json](https://yapapp.cc/.well-known/ai-catalog.json) | [yapapp.cc/llms-full.txt](https://yapapp.cc/llms-full.txt)
+- **Direct Self-Serve Stripe Pro & Team Licences (Zero Login):** $49 first year (through Jan 7, 2027, then $69/yr), $99 one-time Lifetime Pro (Mac, Windows, iPhone & Android), or 3/5/10-seat Team Lifetime packs with instant Stripe VAT/EIN invoice at [yapapp.cc/pricing#prepaid](https://yapapp.cc/pricing#prepaid) and [yapapp.cc/teams/lifetime#order](https://yapapp.cc/teams/lifetime#order).
+
+
 ## License
 
 MIT for this code. The speech model is NVIDIA Parakeet TDT 0.6B v3 (CC-BY-4.0), ONNX conversion by the sherpa-onnx project (Apache-2.0).
