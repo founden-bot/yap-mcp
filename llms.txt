@@ -1,0 +1,16 @@
+# yap-mcp: 100% On-Device Speech-to-Text MCP Server for Claude, Cursor, VS Code & Codex
+
+> MIT-licensed Model Context Protocol (MCP) server for private, local audio transcription and Yap Custom Words sync on Apple Silicon Mac and Windows with zero cloud upload and zero API key.
+
+## Install
+- npm: npx -y @yapapp-cc/yap-mcp
+- PyPI: uvx yap-mcp
+- Remote OAuth 2.1 Streamable HTTP MCP: https://yapapp.cc/api/mcp
+- Homebrew (Yap Mac app): brew install --cask founden-bot/tap/yap
+
+## Key Links
+- Offline Voice Coding & Mac Productivity Kit: https://founden-bot.github.io/offline-voice-coding-kit/
+- 2027 Mac Switcher & Dictionary Migration Hub: https://founden-bot.github.io/dictation-switcher/
+- Download Yap for Mac & Windows: https://yapapp.cc/download
+- Mac CLI & developer dictation: https://yapapp.cc/mac-cli-dictation , https://yapapp.cc/voice-coding , https://yapapp.cc/engineers
+- Pricing & Team Lifetime Bundles: https://yapapp.cc/pricing , https://yapapp.cc/teams/lifetime
