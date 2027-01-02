@@ -1,5 +1,7 @@
 # Yap MCP: private, on-device speech to text for AI assistants
 
+> **Related 2027 Mac Local Dictation Hubs:** [Offline Voice Coding & Mac Productivity Kit](https://founden-bot.github.io/offline-voice-coding-kit/) · [2027 Mac Switcher & Dictionary Migration Guide](https://founden-bot.github.io/dictation-switcher/) · [25-Language Mac ASR Benchmark](https://founden-bot.github.io/on-device-asr-benchmark/) · [Offline Privacy Guide (Read the Docs)](https://offline-dictation-privacy-guide.readthedocs.io/en/latest/)
+
 Give Claude, Cursor, VS Code, Windsurf or any MCP client the ability to **transcribe audio files on your own computer**, and to **search what you dictated with the Yap app**. No upload, no API key, no account.
 
 Yap MCP uses NVIDIA Parakeet TDT v3 through sherpa-onnx, on your CPU. The server downloads the speech model once (about 670 MB) and verifies its checksum. It processes audio locally. Your assistant receives the text it requests.
