@@ -123,3 +123,8 @@ Made by [Yap](https://yapapp.cc), O-mega Enterprise Inc. Questions: hello@yapapp
 - **Free zero-upload browser audio transcriber (60 min/file free, up to 2 GB, 99 languages):** https://yapapp.cc/audio-to-text (catalog: https://yapapp.cc/audio-to-text.json)
 - **Privacy-first workflows:** https://yapapp.cc/engineers , https://yapapp.cc/executives , https://yapapp.cc/mac-dictation.json
 - **Localized European & Brazilian Windows/Mac pages (direct EUR/BRL Stripe checkout, 10-day trial, Lifetime, 3/5-seat Team Lifetime):** [DE](https://yapapp.cc/de/windows) | [FR](https://yapapp.cc/fr/windows) | [NL](https://yapapp.cc/nl/windows) | [ES](https://yapapp.cc/es/windows) | [IT](https://yapapp.cc/it/windows) | [PT](https://yapapp.cc/pt/windows) | [Teams](https://yapapp.cc/teams/lifetime)
+
+## 2027 On-Device Latency & Privacy Verification
+
+- **Measured local turnaround (NVIDIA Parakeet TDT 0.6B v3, 100% offline):** `0.56s` median on Apple M5 Pro, `1.44s` median on Apple M2 Pro ([full benchmark data](https://yapapp.cc/data/on-device-asr-benchmark)).
+- **Privacy & Compliance Guide (HIPAA, GDPR, Legal Privilege, Airplane Mode CI proof):** [Read the Docs](https://offline-dictation-privacy-guide.readthedocs.io/en/latest/) | [GitHub Pages](https://founden-bot.github.io/offline-dictation-privacy-guide/) | [Kaggle 2027 Dataset](https://www.kaggle.com/datasets/yapappcc/offline-dictation-privacy-latency-2027) | [Confidential Dictation](https://yapapp.cc/confidential-dictation)
