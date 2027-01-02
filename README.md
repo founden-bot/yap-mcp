@@ -20,7 +20,8 @@ Connect directly without installing Node.js using Yap's hosted Streamable HTTP M
 
 - **Endpoint:** `https://yapapp.cc/api/mcp`
 - **OAuth discovery:** `https://yapapp.cc/.well-known/oauth-protected-resource` and `https://yapapp.cc/.well-known/oauth-authorization-server`
-- **Remote tools (100% free to call, zero audio uploaded):** `check_account_status`, `get_upgrade_checkout_link`, `generate_custom_words`, `polish_dictated_text`, `get_download_and_setup`, and `compare_dictation_plans`.
+- **Remote tools (free to call):** `check_account_status`, `get_upgrade_checkout_link`, `generate_custom_words`, `polish_dictated_text`, `get_download_and_setup`, and `compare_dictation_plans`.
+- **What it sends:** this server runs at yapapp.cc, not on your computer. Text given to `polish_dictated_text` and words given to `generate_custom_words` are sent there, processed in memory, returned and not stored. It takes no audio. Each tool is described at https://yapapp.cc/mcp/connector.
 
 ```json
 {
@@ -32,7 +33,7 @@ Connect directly without installing Node.js using Yap's hosted Streamable HTTP M
 }
 ```
 
-## Local Tools (stdio, 100% on-device audio)
+## Local Tools (stdio, a separate server on your own computer)
 
 | Tool | What it does |
 | --- | --- |

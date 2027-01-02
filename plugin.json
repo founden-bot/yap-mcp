@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "yap-dictation",
-  "version": "1.3.0",
-  "description": "Private 100% on-device voice dictation for Mac, Windows, iPhone, and Android: remote OAuth 2.1 MCP (https://yapapp.cc/api/mcp) for account status, custom-words.json generation, deterministic transcript polish, setup, and Pro checkout, plus local stdio MCP (@yapapp-cc/yap-mcp) for offline audio transcription.",
+  "version": "1.4.0",
+  "description": "Yap MCP (@yapapp-cc/yap-mcp) transcribes audio files on your own computer, without uploading them. Separately, the remote connector at https://yapapp.cc/api/mcp, signed in to a Yap account (plan and devices, word lists, clean-up of dictated text, setup steps, checkout link), which sends the text and words it is given to Yap's server and does not store them.",
   "author": {
     "name": "Yap (O-mega Enterprise Inc.)",
     "email": "hello@yapapp.cc",

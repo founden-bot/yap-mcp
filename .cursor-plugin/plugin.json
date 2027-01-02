@@ -1,15 +1,15 @@
 {
   "name": "yap-dictation",
   "displayName": "Yap Voice Dictation",
-  "description": "Private 100% on-device voice dictation for Mac, Windows, iPhone, and Android: connect via OAuth 2.1 to check Pro status, generate local custom-words.json vocabularies from your repo, polish transcripts, and set up offline dictation.",
-  "version": "1.3.0",
+  "description": "Connects Cursor to your account with Yap, a dictation app for Mac, Windows, iPhone and Android: check your plan, build a word list from your repo, clean up dictated text, get setup steps or a checkout link. Text and words you give it are sent to Yap's server (yapapp.cc), processed in memory and not stored. It takes no audio.",
+  "version": "1.4.0",
   "publisher": "yapapp-cc",
   "author": {
     "name": "Yap (O-mega Enterprise Inc.)",
     "email": "hello@yapapp.cc",
     "url": "https://yapapp.cc"
   },
-  "homepage": "https://yapapp.cc/mcp",
+  "homepage": "https://yapapp.cc/mcp/connector",
   "repository": "https://github.com/founden-bot/yap-mcp",
   "license": "MIT",
   "logo": "assets/logo-400.png",
